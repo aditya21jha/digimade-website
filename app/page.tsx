@@ -9,12 +9,12 @@ import {
 } from "lucide-react";
 
 const services = [
-  { icon: Megaphone, number: "01", title: "Digital marketing", desc: "Campaigns built around your audience, business goals and measurable growth.", tags: ["Meta ads", "Lead generation", "Strategy"], detail: "Reach the right people with campaigns built around your business goals. We help shape the offer, audience, creative direction and campaign structure, then use performance insights to guide improvements.", deliverables: ["Meta campaign planning and setup", "Audience and offer strategy", "Ad creative direction", "Lead generation campaigns", "Performance review and optimisation"] },
-  { icon: PenTool, number: "02", title: "Creative & design", desc: "Distinctive visuals that make your brand recognisable, consistent and memorable.", tags: ["Brand identity", "Social creatives", "Ad design"], detail: "Build a recognisable visual language across every customer touchpoint. From a consistent brand identity to campaign-ready graphics, every asset is designed with clarity and purpose.", deliverables: ["Brand identity and visual direction", "Social media post designs", "Advertising creatives", "Marketing collateral", "Campaign design systems"] },
-  { icon: Monitor, number: "03", title: "Website development", desc: "Fast, polished digital experiences designed to turn attention into enquiries.", tags: ["Business websites", "Landing pages", "WordPress"], detail: "Turn your online presence into a clear, credible experience that guides visitors towards action. We design and build responsive websites around your brand, content and enquiry goals.", deliverables: ["Business and portfolio websites", "Landing pages", "WordPress development", "Responsive design", "Basic on-page SEO setup"] },
-  { icon: Smartphone, number: "04", title: "Social media", desc: "A considered content presence that keeps your brand relevant and connected.", tags: ["Content strategy", "Management", "Analytics"], detail: "Stay consistent and connected with a social presence that reflects your brand. We bring planning, creative execution and day-to-day management together so your channels have a clear direction.", deliverables: ["Content calendar and planning", "Profile and page management", "Post scheduling and publishing", "Community response coordination", "Performance insights"] },
-  { icon: Clapperboard, number: "05", title: "Video & content", desc: "Scroll-stopping short-form content and promotional assets with a clear purpose.", tags: ["Reels", "Commercial shoots", "Promos"], detail: "Make your message easier to notice and remember through purposeful visual storytelling. We create short-form and promotional content shaped for your audience, platform and campaign objective.", deliverables: ["Reels and short-form videos", "Promotional video concepts", "Commercial shoot coordination", "Editing and format adaptation", "Creative scripting support"] },
-  { icon: Workflow, number: "06", title: "Automation & systems", desc: "Smarter workflows that help teams respond faster and manage leads better.", tags: ["CRM solutions", "WhatsApp", "Automation"], detail: "Reduce repetitive work and keep enquiries organised with practical digital systems. We help connect lead capture, follow-ups and customer communication into workflows that are easier to manage.", deliverables: ["CRM setup and workflow planning", "WhatsApp communication workflows", "Lead capture and organisation", "Follow-up automation", "Process improvement consulting"] }
+  { icon: Megaphone, number: "01", title: "Digital marketing", desc: "Campaigns built around your audience, business goals and measurable growth.", tags: ["Meta ads", "Lead generation", "Strategy"] },
+  { icon: PenTool, number: "02", title: "Creative & design", desc: "Distinctive visuals that make your brand recognisable, consistent and memorable.", tags: ["Brand identity", "Social creatives", "Ad design"] },
+  { icon: Monitor, number: "03", title: "Website development", desc: "Fast, polished digital experiences designed to turn attention into enquiries.", tags: ["Business websites", "Landing pages", "WordPress"] },
+  { icon: Smartphone, number: "04", title: "Social media", desc: "A considered content presence that keeps your brand relevant and connected.", tags: ["Content strategy", "Management", "Analytics"] },
+  { icon: Clapperboard, number: "05", title: "Video & content", desc: "Scroll-stopping short-form content and promotional assets with a clear purpose.", tags: ["Reels", "Commercial shoots", "Promos"] },
+  { icon: Workflow, number: "06", title: "Automation & systems", desc: "Smarter workflows that help teams respond faster and manage leads better.", tags: ["CRM solutions", "WhatsApp", "Automation"] }
 ];
 
 const process = [
@@ -33,7 +33,6 @@ const fadeUp = {
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [selectedService, setSelectedService] = useState<typeof services[number] | null>(null);
   const [form, setForm] = useState({ name: "", business: "", email: "", phone: "", service: "", budget: "", message: "" });
 
   const update = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
@@ -55,11 +54,11 @@ export default function Home() {
       <header className="nav-wrap">
         <nav className="nav glass">
           <a className="brand" href="#home" aria-label="DigiMaDe Media home">
-            <span className="brand-mark"><img src="/digimade-icon.png" alt="" /></span>
+            <img className="brand-logo" src="/digimade-icon.svg" alt="" aria-hidden="true" />
             <span className="brand-copy">DigiMaDe <small>MEDIA</small></span>
           </a>
           <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-            {["About", "Founder", "Services", "Work", "Process"].map(item => <a key={item} href={item === "Founder" ? "#founder" : `#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
+            {["About", "Services", "Work", "Process"].map(item => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
             <a className="mobile-contact" href="#contact" onClick={() => setMenuOpen(false)}>Let's talk <ArrowUpRight size={15}/></a>
           </div>
           <a className="nav-cta" href="#contact">Let's talk <ArrowUpRight size={16}/></a>
@@ -90,7 +89,7 @@ export default function Home() {
         <motion.div className="hero-art" initial={{ opacity: 0, scale: .88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: .2 }}>
           <div className="art-grid"/>
           <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/>
-          <div className="orb-core"><div className="orb-shine"/><img className="hero-growth-icon" src="/digimade-icon.png" alt="DigiMaDe growth symbol"/><span className="growth-trace"/></div>
+          <div className="logo-orb"><img src="/digimade-icon.svg" alt="DigiMaDe growth symbol" /></div>
           <div className="orb-label label-top"><Sparkles size={14}/> IDEAS IN MOTION</div>
           <div className="float-card float-card-one"><span className="float-icon"><Target size={17}/></span><span><b>Strategy first</b><small>Purposeful growth</small></span></div>
           <div className="float-card float-card-two"><span className="float-icon"><Zap size={17}/></span><span><b>Creative energy</b><small>Made to stand out</small></span></div>
@@ -113,28 +112,11 @@ export default function Home() {
         </div>
       </section>
 
-
-      <section className="founder-section section-shell" id="founder">
-        <div className="founder-visual">
-          <div className="founder-monogram">AJ<span>.</span></div>
-          <div className="founder-orbit founder-orbit-one"/><div className="founder-orbit founder-orbit-two"/>
-          <span className="founder-caption">THE PERSON BEHIND THE VISION</span>
-        </div>
-        <div className="founder-copy">
-          <div className="section-kicker">A NOTE FROM THE FOUNDER</div>
-          <h2>Built on curiosity.<br/><span className="gradient-text">Driven by possibility.</span></h2>
-          <p>I'm Aditya Jha, founder of DigiMaDe Media. I believe every business has the potential to build a powerful digital identity—but potential needs the right creativity, strategy and execution to become reality.</p>
-          <p>I started DigiMaDe with one mission: to bring design, marketing and technology together under one roof, helping businesses communicate better, connect with the right audience and grow with confidence.</p>
-          <p>We don't believe in one-size-fits-all solutions. We believe in understanding the business first, building the right strategy and creating work that moves it forward.</p>
-          <div className="founder-signoff"><b>Aditya Jha</b><span>FOUNDER, DIGIMADE MEDIA</span></div>
-        </div>
-      </section>
-
       <section className="services-section section-shell" id="services">
         <div className="section-head"><div><div className="section-kicker">02 / WHAT WE DO</div><h2>One partner.<br/><span className="muted-heading">More ways to grow.</span></h2></div><p>From the first impression to the next conversion, we connect the pieces that help your business move forward.</p></div>
         <div className="service-grid">
           {services.map((s, i) => { const Icon = s.icon; return <motion.article className="service-card glass" key={s.number} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={fadeUp} transition={{ delay: i * .06 }}>
-            <div className="card-top"><span>{s.number}</span><Icon size={23}/></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><button type="button" aria-label={`Learn more about ${s.title}`} className="card-arrow" onClick={() => setSelectedService(s)}><ArrowUpRight size={19}/></button>
+            <div className="card-top"><span>{s.number}</span><Icon size={23}/></div><h3>{s.title}</h3><p>{s.desc}</p><div className="tag-row">{s.tags.map(t => <span key={t}>{t}</span>)}</div><a href="#contact" aria-label={`Enquire about ${s.title}`} className="card-arrow"><ArrowUpRight size={19}/></a>
           </motion.article>})}
         </div>
       </section>
@@ -182,22 +164,9 @@ export default function Home() {
         </form>
       </section>
 
-
-      {selectedService && <div className="service-modal-backdrop" role="presentation" onClick={() => setSelectedService(null)}>
-        <motion.section className="service-modal glass" role="dialog" aria-modal="true" aria-labelledby="service-modal-title" initial={{ opacity: 0, y: 22, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0 }} onClick={e => e.stopPropagation()}>
-          <button className="modal-close" type="button" aria-label="Close service details" onClick={() => setSelectedService(null)}><X size={20}/></button>
-          <div className="section-kicker">SERVICE DETAILS / {selectedService.number}</div>
-          <h2 id="service-modal-title">{selectedService.title}</h2>
-          <p className="modal-intro">{selectedService.detail}</p>
-          <h3>What we can help with</h3>
-          <ul className="modal-deliverables">{selectedService.deliverables.map(item => <li key={item}><Check size={16}/>{item}</li>)}</ul>
-          <div className="modal-actions"><a className="button button-primary" href={`mailto:digimademedia@gmail.com?subject=${encodeURIComponent("Enquiry — " + selectedService.title)}`} onClick={() => setSelectedService(null)}>Discuss this service <ArrowUpRight size={17}/></a><button className="text-link" onClick={() => setSelectedService(null)}>Close</button></div>
-        </motion.section>
-      </div>}
-
       <footer className="footer section-shell">
-        <div className="footer-main"><a className="brand" href="#home"><span className="brand-mark"><img src="/digimade-icon.png" alt="" /></span><span className="brand-copy">DigiMaDe <small>MEDIA</small></span></a><p>Creativity. Marketing.<br/>Digital growth.</p><a href="#home" className="back-top">BACK TO TOP ↑</a></div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} DigiMaDe Media. All rights reserved.</span><span>GSTIN: 10CBYPJ3030N1ZE</span></div>
+        <div className="footer-main"><a className="brand" href="#home"><img className="brand-logo" src="/digimade-icon.svg" alt="" aria-hidden="true" /><span className="brand-copy">DigiMaDe <small>MEDIA</small></span></a><p>Creativity. Marketing.<br/>Digital growth.</p><a href="#home" className="back-top">BACK TO TOP ↑</a></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} DigiMaDe Media. All rights reserved.</span><span>GSTIN: 10CBYPJ3030N1ZE</span><div className="socials"><a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={16}/></a><a href="https://www.linkedin.com/" aria-label="LinkedIn"><Linkedin size={16}/></a><a href="https://www.facebook.com/" aria-label="Facebook"><Facebook size={16}/></a></div></div>
       </footer>
     </main>
   );
