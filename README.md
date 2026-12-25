@@ -28,3 +28,17 @@ A responsive Next.js 14 + TypeScript homepage concept for DigiMaDe Media.
 - About, services, concept portfolio, process, CTA, contact and footer sections.
 - Enquiry form front-end with email-draft handoff.
 - Reduced-motion support and responsive layouts.
+
+
+## Latest design update
+
+This version adds the DigiMaDe growth emblem as a standalone image asset at `public/digimade-icon.png`, a purple glow treatment and orbit animation in the hero, a founder message section, and clickable service cards that open detailed modal windows.
+
+To update an existing GitHub repository from this ZIP:
+1. Extract the ZIP locally.
+2. Upload/replace the project files in the root of your GitHub repository (including `app/` and `public/`).
+3. Commit the changes.
+4. In the existing Codespace terminal, run `git pull origin main`.
+5. Run `npm run dev` if the dev server is not already running.
+
+The enquiry form still opens the visitor's email application using `mailto:`. It does not automatically save leads; connect a secure form endpoint or CRM before launch.
